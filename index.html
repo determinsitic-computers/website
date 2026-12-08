@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e9">
+    <meta name="description" content="Deterministic Computer Company is designing chips around the reactor model for reproducible parallel computing.">
+    <title>Deterministic Computer Company</title>
+    <link rel="icon" href="assets/mark-color.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/Archivo_Expanded-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-blog="off">
+    <a class="skip" href="#idea">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="shell header-row">
+        <a class="brand" href="#top" aria-label="Deterministic Computer Company, home">
+          <img src="assets/dcc_long_color.svg" alt="" width="744" height="198">
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#team">Who are we</a>
+          <a href="#advisors">Advised by</a>
+          <!-- Blog navigation: start -->
+          <!-- Blog navigation: end -->
+          <a class="contact-link" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="idea" class="shell idea" aria-labelledby="idea-title">
+        <div class="idea-copy">
+          <h1 id="idea-title">Determinism<br><span>in Silicon.</span></h1>
+          <p class="idea-summary">Parallel programs should give the same result every time they receive the same inputs. We’re designing chips around the reactor model to make that possible.</p>
+        </div>
+
+        <template id="bank-demo-draft">
+          <div class="bank-demo" aria-labelledby="bank-demo-title">
+            <div class="bank-header">
+              <h2 id="bank-demo-title">One account, three threads</h2>
+              <button type="button" data-bank-pause hidden>Pause</button>
+            </div>
+            <figure class="bank-flow" aria-label="Shared signals feeding the classic and reactor balances">
+              <ul class="bank-inlets" aria-label="Account operations">
+                <li>Deposit <strong>+$20</strong></li>
+                <li>Withdraw <strong>−$10</strong></li>
+                <li>Interest <strong>+10%</strong></li>
+              </ul>
+              <svg class="bank-wires" viewBox="0 0 240 216" preserveAspectRatio="none" aria-hidden="true">
+                <g class="bank-wire-base">
+                  <path id="bank-deposit-wire" pathLength="1" d="M0 36H44L105 108H130"/>
+                  <path id="bank-withdraw-wire" pathLength="1" d="M0 108H130"/>
+                  <path id="bank-interest-wire" pathLength="1" d="M0 180H44L105 108H130"/>
+                </g>
+                <path class="bank-wire-branch" data-branch="classic" d="M130 108H150L194 54H240"/>
+                <path class="bank-wire-branch" data-branch="reactor" d="M130 108H150L194 162H240"/>
+                <g class="bank-wire-signals">
+                  <use href="#bank-deposit-wire" data-signal="" hidden=""/>
+                  <use href="#bank-withdraw-wire" data-signal="" hidden=""/>
+                  <use href="#bank-interest-wire" data-signal="" hidden=""/>
+                </g>
+                <path class="bank-wire-ends" d="M2 36h0 M2 108h0 M2 180h0 M130 108h0 M238 54h0 M238 162h0"/>
+              </svg>
+              <div class="bank-accounts">
+                <div class="bank-account" data-mode="classic">
+                  <p class="bank-mode">Classically</p>
+                  <p class="bank-balance">Balance <strong data-bank-balance>$100</strong></p>
+                  <p class="bank-history-label">Applied</p>
+                  <ol class="bank-history" data-bank-history aria-label="Classically applied updates"></ol>
+                </div>
+                <div class="bank-account" data-mode="reactor">
+                  <p class="bank-mode">Reactor Model</p>
+                  <p class="bank-balance">Balance <strong data-bank-balance>$100</strong></p>
+                  <p class="bank-history-label">Applied</p>
+                  <ol class="bank-history" data-bank-history aria-label="Reactor Model applied updates"></ol>
+                  <p class="bank-queued" data-bank-queued hidden></p>
+                </div>
+              </div>
+            </figure>
+            <details class="bank-explanation">
+              <summary>How it works</summary>
+              <p>Both models receive the same signals at the same random times. In the classic run, all three threads read $100 before any writes arrive. Each write can overwrite the previous one. Reactor signals can arrive in any order. Early signals wait until the schedule can apply them in order: deposit → withdrawal → interest. Each uses the current balance, so the result is always $121.</p>
+            </details>
+          </div>
+        </template>
+      </section>
+
+      <section id="team" class="shell team" aria-labelledby="team-title">
+        <div class="team-heading">
+          <h2 id="team-title">Who are <span>We</span></h2>
+        </div>
+        <div class="team-copy">
+          <p>We’re a research-led team working across programming models, compilers, and processor design. We’re exploring how to translate reactor programs into schedules that chips can execute predictably.</p>
+        </div>
+        <!-- For each profile, replace the photo div with an img using class="profile-photo",
+             then enter the person's name and role. Use alt="" if the adjacent name identifies them. -->
+        <ul class="profiles" aria-label="Team profiles">
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Role</p>
+          </li>
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Role</p>
+          </li>
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Role</p>
+          </li>
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Role</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="advisors" class="shell advisors" aria-labelledby="advisors-title">
+        <h2 id="advisors-title">Advised by</h2>
+        <ul class="profiles" aria-label="Advisor profiles">
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Advisory role</p>
+          </li>
+          <li class="profile">
+            <div class="profile-photo" aria-hidden="true"></div>
+            <h3>Name</h3>
+            <p>Advisory role</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Blog carousel: start -->
+      <!-- Blog carousel: end -->
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
+          <div>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <p>Get in touch about reactor-based chip design or working with us.</p>
+            <a class="email" href="mailto:hello@deterministic.computer">hello@deterministic.computer</a>
+          </div>
+          <a class="contact-brand" href="#top" aria-label="Deterministic Computer Company, back to top">
+            <img src="assets/dcc_long_white.svg" alt="" width="744" height="198">
+          </a>
+        </div>
+      </section>
+    </main>
+    <script src="blog-carousel.js" defer></script>
+    <script>
+      function alignSummary() {
+        const range = document.createRange();
+        range.selectNode(document.querySelector('#idea-title').firstChild);
+        document.querySelector('.idea-summary').style.maxWidth =
+          range.getBoundingClientRect().width + 'px';
+      }
+      alignSummary();
+      window.addEventListener('resize', alignSummary);
+    </script>
+  </body>
+</html>
